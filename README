@@ -1,0 +1,69 @@
+##Objetivo do Projeto
+
+Esse projeto nasceu de um trabalho acadêmico simples que visava aplicar conceitos de estrutura de dados como algoritmos de busca, focando em otimização e tempo de processamento.
+
+O programa utiliza de técnicas para evitar o carregamento desnecessário de dados pesados na memória RAM:
+1. **Busca:** Utiliza dois algoritmos de busca bem conhecidos (Busca Sequencial e Busca Binária) para realizar a busca por código IBGE do município, após a busca, os tempos de processamento dos dois algoritmos são comparados.
+2. **Mapeamento:** Carrega um vetor dinâmico contendo o código IBGE do município e sua linha correspondente.
+3. **Leitura Física:** Abre o arquivo '.csv', salta diretamente para a linha encontrada e, através de fatiamento de strings ('strtok'), extrai os dados completos.
+
+##Funcionalidades
+
+- **Carregamento de Dados:** Utiliza-se de alocação dinâmica para evitar vazamentos e desperdícios.
+- **Consultas:** Utiliza-se de algoritmos de busca simples para rapidamente consultar um município do arquivo '.csv' através do código IBGE do município.
+- **Extração de Dados:** Após encontrar a linha correspondente ao município do código informado, extrai o nome do município, UF e Região pertencente, População em 2010 e porte.
+- **Análise de Desempenho:** Exibe o tempo de processamento dos dois algoritmos utilizados no terminal.
+- **Menu Interativo:** Navegação via terminal.
+
+##Ferramentas e Técnicas Utilizadas
+- **Linguagem:** C
+- **Manipulação de Arquivos:** 'fopen', 'fgets', leitura de arquivos '.csv' com separados ';' (já disponível no repositório)
+- **Manipulação de Strings:** 'strtok' e 'sscanf'
+- **Gerenciamento de Memória:** 'malloc' e 'free'
+- **Medição de Tempo:** Biblioteca '<time.h>'
+
+##Passo-a-passo de Execução:
+
+1. Clone o repositório: "git clone https://github.com/joaorolim-code/consulta-municipios-ibge.git" 
+2. Acesse a pasta do projeto: "cd consulta-municipios-ibge"
+3. Compile o código-fonte: "gcc main.c -o busca_ibge"
+4. Execute o programa: 
+	- No Windows: busca_ibge.exe
+	- No Linux/Mac: ./busca_ibge
+5. Exemplo de Uso:
+
+Escolha uma opcao:
+1 - Carregar Dados
+2 - Consultar municipio
+3 - Sair
+1
+5570 municipios carregados
+Escolha uma opcao:
+1 - Carregar Dados
+2 - Consultar municipio
+3 - Sair
+2
+Favor digitar o codigo IBGE do municipio:
+110026
+Municipio: Rio Crespo
+UF: RO
+Regiao: RegiÒo Norte
+Populacao em 2010: 3316
+Porte: Pequeno I
+Busca Sequencial = 0.003000 segundos
+Busca Binaria    = 0.002000 segundos
+Escolha uma opcao:
+1 - Carregar Dados
+2 - Consultar municipio
+3 - Sair
+3
+Programa encerrado e memoria liberada
+
+##Observações:
+
+- Para consultar um município, primeiro você deve carregador os dados selecionando a opção 1.
+- Certifique que o arquivo 'ibge.csv' está na mesma pasta que está o arquivo 'main.c'.
+
+##Autor:
+
+- João Gabriel Rolim Veiga ('joaorolim-code')
